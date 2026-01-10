@@ -1,0 +1,43 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+ENV/
+env/
+.env/
+
+# Environment variables
+.env
+
+# IDE / editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and databases
+*.log
+*.sqlite3
+
+# Pinecone or vector DB local caches (if any)
+*.idx
+*.vector
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# PDF / data files
+data/
+
+# Python coverage reports
+.coverage
+htmlcov/
