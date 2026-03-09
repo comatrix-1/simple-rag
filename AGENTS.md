@@ -1,7 +1,5 @@
 # Production Implementation
 
-See [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) for the detailed production-grade implementation roadmap.
-
 ## Codebase navigation with roam
 
 This project uses `roam` for codebase comprehension. Always prefer roam over Glob/Grep/Read exploration.

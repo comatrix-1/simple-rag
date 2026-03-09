@@ -76,6 +76,15 @@ You: What is Pinecone used for?
 AI: Pinecone is a vector database designed for similarity search.
 ```
 
+### Ingest documents
+python -m src.cli.main ingest -f data
+
+### Query
+python -m src.cli.main query "What is X?" -k 5 --feedback      
+
+### Reindex
+python -m src.cli.main reindex -f data
+
 ---
 
 ## Project Structure
