@@ -32,6 +32,19 @@ def ingest_documents(folder_path: str, force_reindex: bool = False):
     
     existing_docs = _get_existing_documents() if not force_reindex else {}
     
+    # Handle deleted files
+    current_files = {filename for _, filename in documents}
+    deleted_files = set(existing_docs.keys()) - current_files
+    
+    if deleted_files and not force_reindex:
+        chunk_ids_to_delete = []
+        for filename in deleted_files:
+            chunk_ids_to_delete.extend(existing_docs[filename]["chunk_ids"])
+        
+        if chunk_ids_to_delete:
+            azure_search_client.delete_documents(chunk_ids_to_delete)
+            logger.info("deleted_documents", files=len(deleted_files), chunks=len(chunk_ids_to_delete), deleted_files=list(deleted_files))
+    
     to_upsert = []
     
     for text, filename in documents:
@@ -74,7 +87,7 @@ def _get_existing_documents() -> dict:
     try:
         results = azure_search_client.search_client.search(
             search_text="*",
-            select=["source_file", "file_hash"],
+            select=["source_file", "file_hash", "id"],
             top=1000
         )
         
@@ -82,7 +95,9 @@ def _get_existing_documents() -> dict:
         for doc in results:
             source = doc.get("source_file")
             if source:
-                existing[source] = {"hash": doc.get("file_hash")}
+                if source not in existing:
+                    existing[source] = {"hash": doc.get("file_hash"), "chunk_ids": []}
+                existing[source]["chunk_ids"].append(doc.get("id"))
         return existing
     except Exception:
         return {}
