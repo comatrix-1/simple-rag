@@ -76,14 +76,64 @@ You: What is Pinecone used for?
 AI: Pinecone is a vector database designed for similarity search.
 ```
 
-### Ingest documents
+### CLI Usage
+
+#### Ingest documents
 python -m src.cli.main ingest -f data
 
-### Query
+#### Query
 python -m src.cli.main query "What is X?" -k 5 --feedback      
 
-### Reindex
+#### Reindex
 python -m src.cli.main reindex -f data
+
+---
+
+## Web API Usage
+
+### Start the web server
+```bash
+uv run fastapi dev src/api/main.py
+# or
+python -m src.api.main
+```
+
+The API will be available at `http://localhost:8000`
+
+### Web Interface
+Visit `http://localhost:8000/web` for a simple web UI with:
+- Query interface
+- File upload
+- Index management
+
+### API Endpoints
+
+#### Query Documents
+```bash
+curl -X POST "http://localhost:8000/query" \
+  -H "Content-Type: application/json" \
+  -d '{"query": "What is X?", "top_k": 5}'
+```
+
+#### Upload Document
+```bash
+curl -X POST "http://localhost:8000/upload" \
+  -F "file=@document.pdf"
+```
+
+#### Ingest All Documents
+```bash
+curl -X POST "http://localhost:8000/ingest"
+```
+
+#### Reindex Documents
+```bash
+curl -X POST "http://localhost:8000/reindex"
+```
+
+### API Documentation
+- Interactive docs: `http://localhost:8000/docs`
+- OpenAPI JSON: `http://localhost:8000/openapi.json`
 
 ---
 
