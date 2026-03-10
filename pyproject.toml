@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simple-rag"
+version = "1.0.0"
+description = "A lightweight Retrieval-Augmented Generation (RAG) pipeline using Google Gemini embeddings and Azure Search"
+authors = [{name = "Simple RAG", email = "noreply@example.com"}]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "google-genai",
+    "pydantic-settings>=2.0.0",
+    "azure-search-documents>=11.0.0",
+    "azure-core>=1.0.0",
+    "python-docx>=0.8.0",
+    "structlog>=24.0.0",
+    "sentence-transformers>=2.0.0",
+    "sqlite-utils>=3.0.0",
+    "PyPDF2>=3.0.0",
+    "python-dotenv>=1.0.0",
+    "PyYAML>=6.0.0",
+    "fastapi[standard]>=0.104.0",
+    "uvicorn>=0.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+rag = "src.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.black]
+line-length = 88
+target-version = ['py310']
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
